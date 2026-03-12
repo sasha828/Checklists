@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insurance Policy Checklist Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Insurance Policy Checklist Analyzer</h1>
+            <p class="subtitle">Upload your insurance policy and checklist — AI will complete the checklist for you.</p>
+        </header>
+
+        <div class="steps">
+            <!-- Step 1: Upload Policy -->
+            <section class="step" id="step-policy">
+                <div class="step-header">
+                    <span class="step-number">1</span>
+                    <h2>Upload Insurance Policy</h2>
+                    <span class="step-status" id="policy-status"></span>
+                </div>
+                <div class="upload-area" id="policy-drop">
+                    <input type="file" id="policy-file" accept=".pdf,.png,.jpg,.jpeg,.gif,.txt,.docx,.csv,.xlsx" hidden>
+                    <div class="upload-content">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        <p>Drag & drop your policy file here, or <button class="link-btn" onclick="document.getElementById('policy-file').click()">browse</button></p>
+                        <span class="file-types">PDF, DOCX, TXT, Images, CSV, Excel</span>
+                    </div>
+                </div>
+                <div class="file-info" id="policy-info" hidden>
+                    <span class="file-name" id="policy-name"></span>
+                    <span class="file-chars" id="policy-chars"></span>
+                    <button class="remove-btn" onclick="removeFile('policy')" title="Remove">&times;</button>
+                </div>
+                <div class="preview-box" id="policy-preview" hidden>
+                    <h3>Policy Preview</h3>
+                    <pre id="policy-preview-text"></pre>
+                </div>
+            </section>
+
+            <!-- Step 2: Upload Checklist -->
+            <section class="step" id="step-checklist">
+                <div class="step-header">
+                    <span class="step-number">2</span>
+                    <h2>Upload Checklist</h2>
+                    <span class="step-status" id="checklist-status"></span>
+                </div>
+                <div class="upload-area" id="checklist-drop">
+                    <input type="file" id="checklist-file" accept=".pdf,.png,.jpg,.jpeg,.gif,.txt,.docx,.csv,.xlsx" hidden>
+                    <div class="upload-content">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 11l3 3L22 4"/>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                        </svg>
+                        <p>Drag & drop your checklist file here, or <button class="link-btn" onclick="document.getElementById('checklist-file').click()">browse</button></p>
+                        <span class="file-types">PDF, DOCX, TXT, Images, CSV, Excel</span>
+                    </div>
+                </div>
+                <div class="file-info" id="checklist-info" hidden>
+                    <span class="file-name" id="checklist-name"></span>
+                    <span class="file-chars" id="checklist-chars"></span>
+                    <button class="remove-btn" onclick="removeFile('checklist')" title="Remove">&times;</button>
+                </div>
+                <div class="preview-box" id="checklist-preview" hidden>
+                    <h3>Checklist Preview</h3>
+                    <pre id="checklist-preview-text"></pre>
+                </div>
+            </section>
+
+            <!-- Step 3: Analyze -->
+            <section class="step" id="step-analyze">
+                <div class="step-header">
+                    <span class="step-number">3</span>
+                    <h2>Analyze & Complete Checklist</h2>
+                </div>
+                <button class="btn-primary" id="analyze-btn" onclick="analyze()" disabled>
+                    Analyze Policy & Complete Checklist
+                </button>
+                <div class="loading" id="loading" hidden>
+                    <div class="spinner"></div>
+                    <p>Analyzing your policy and completing the checklist. This may take a minute…</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- Results -->
+        <section class="results" id="results" hidden>
+            <div class="results-header">
+                <h2>Completed Checklist</h2>
+                <div class="results-actions">
+                    <button class="btn-secondary" onclick="exportResults()">Export as JSON</button>
+                    <button class="btn-secondary" onclick="exportCSV()">Export as CSV</button>
+                    <button class="btn-secondary" onclick="resetAll()">Start Over</button>
+                </div>
+            </div>
+
+            <div class="results-summary" id="results-summary"></div>
+
+            <div class="results-table-wrapper">
+                <table class="results-table" id="results-table">
+                    <thead>
+                        <tr>
+                            <th class="col-status">Status</th>
+                            <th class="col-item">Checklist Item</th>
+                            <th class="col-answer">Answer</th>
+                            <th class="col-ref">Policy Reference</th>
+                        </tr>
+                    </thead>
+                    <tbody id="results-body"></tbody>
+                </table>
+            </div>
+
+            <!-- Raw response fallback -->
+            <div id="raw-response" hidden>
+                <h3>AI Response</h3>
+                <pre id="raw-response-text"></pre>
+            </div>
+        </section>
+
+        <div class="error-banner" id="error-banner" hidden>
+            <span id="error-text"></span>
+            <button onclick="this.parentElement.hidden=true">&times;</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
